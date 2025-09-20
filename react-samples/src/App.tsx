@@ -1,10 +1,25 @@
-import { getSampleLinks } from './routes';
+import { useState } from 'react';
+import { Login } from './components/Login';
+import { HomePage } from './components/HomePage';
 
 function App() {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  const handleLogin = () => {
+    setIsAuthenticated(true);
+  };
+
+  const handleLogout = () => {
+    setIsAuthenticated(false);
+  };
+
   return (
     <>
-      <h1>@tableau/embedding-api-react samples</h1>
-      {getSampleLinks()}
+      {!isAuthenticated ? (
+        <Login onLogin={handleLogin} />
+      ) : (
+        <HomePage onLogout={handleLogout} />
+      )}
     </>
   );
 }

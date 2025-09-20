@@ -121,12 +121,16 @@ export function getSampleRoutes() {
 
 export function getSampleLinks() {
   return (
-    <ul>
+    <>
       {routes.map(({ title, path }) => (
-        <li key={path}>
-          <NavLink to={path}>{title}</NavLink>
-        </li>
+        <NavLink 
+          key={path}
+          to={path} 
+          className="block p-3 bg-white/5 backdrop-blur rounded-lg border border-white/10 hover:bg-white/10 hover:border-purple-500/50 transition-all text-white hover:text-purple-300"
+        >
+          {title}
+        </NavLink>
       ))}
-    </ul>
+    </>
   );
 }

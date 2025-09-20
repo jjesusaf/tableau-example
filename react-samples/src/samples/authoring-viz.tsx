@@ -1,6 +1,7 @@
 import { TableauAuthoringViz } from '@tableau/embedding-api-react';
 import { useEffect, useState } from 'react';
 
+
 export default function AuthoringViz() {
   const [jwt, setJwt] = useState('');
 
